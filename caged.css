@@ -1,0 +1,21 @@
+#cagedLesson header p, .caged-guide p { max-width: 62ch; }
+.caged-controls, .caged-controls [role="group"] { display: flex; flex-wrap: wrap; gap: .35rem; }
+.caged-controls { gap: .7rem 1.5rem; margin: 1rem 0; }
+.caged-controls span { flex-basis: 100%; font-weight: 600; color: var(--muted); }
+.caged-controls button {
+    min-width: 44px; padding: .45rem .8rem; border: 1px solid var(--border);
+    border-radius: .6rem; background: var(--panel); color: var(--text);
+}
+.caged-controls button[aria-pressed="true"] { background: var(--accent); color: var(--bg); font-weight: 700; }
+.caged-layout { display: grid; grid-template-columns: minmax(240px, 390px) minmax(0, 1fr); gap: 1.5rem; }
+.caged-board { margin: 0; padding: 1rem; background: var(--panel); border: 1px solid var(--border); border-radius: 1rem; }
+.caged-board figcaption { font-size: 1.2rem; font-weight: 700; }
+.caged-board p { margin: .5rem 0 0; font-size: .9rem; color: var(--muted); }
+.caged-board svg { display: block; width: 100%; height: auto; }
+.caged-board text { fill: var(--text); font: 16px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+.caged-board .caged-degree { fill: var(--bg); font-weight: 750; }
+.caged-board .caged-wire { stroke: var(--fret); }
+.caged-guide h3 { margin: 0 0 .3rem; }
+.caged-guide p { margin: 0 0 1rem; }
+.caged-guide summary { cursor: pointer; padding: .55rem 0; color: var(--accent); }
+@media (max-width: 650px) { .caged-layout { grid-template-columns: 1fr; gap: 1rem; } }

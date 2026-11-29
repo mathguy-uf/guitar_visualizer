@@ -145,10 +145,15 @@
     }
     function reveal() {$('thirdsQuality').value='all';$('thirdsShow').checked=true;$('thirdsOutlines').checked=true;}
     function build() {state={...state,built:true};render();$('thirdsNeck').classList.remove('just-built');void $('thirdsNeck').offsetWidth;$('thirdsNeck').classList.add('just-built');hear();}
-    for(const b of document.querySelectorAll('[data-learn-view]'))b.addEventListener('click',()=>{
-        stop();const lesson=b.dataset.learnView==='thirds';$('learnExplorer').hidden=lesson;$('thirdsLesson').hidden=!lesson;
-        document.querySelectorAll('[data-learn-view]').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
-        if(!lesson)requestAnimationFrame(drawPatternOutlines);
+    const topics = document.querySelectorAll('[data-learn-view]');
+    for (const button of topics) button.addEventListener('click', () => {
+        stop();
+        for (const topic of topics) {
+            const active = topic === button;
+            $(topic.getAttribute('aria-controls')).hidden = !active;
+            topic.setAttribute('aria-pressed', String(active));
+        }
+        if (button.dataset.learnView === 'explorer') requestAnimationFrame(drawPatternOutlines);
     });
     $('thirdsHarmony').addEventListener('change',()=>select(Number($('thirdsHarmony').value)));
     $('thirdsVoicing').addEventListener('change',()=>{stop();state={...state,variant:Number($('thirdsVoicing').value),built:false,open:[],full:false};step=-1;render();});
