@@ -516,7 +516,7 @@
             const gx = x(guide.tick);
             if (gx < 40 || gx > w + 15) continue;
             if (guide.strong) {
-                paint.strokeStyle = guide.barStart ? '#718269' : '#2e4031';
+                paint.strokeStyle = guide.barStart ? '#7584a4' : '#35435c';
                 paint.lineWidth = guide.barStart ? 1.4 : 1;
                 paint.beginPath();
                 paint.moveTo(gx, counts ? 26 : 8);
@@ -526,17 +526,17 @@
             if (counts) {
                 const active = currentCount && Math.abs(guide.sourceTick - currentCount.sourceTick) < 1e-6 && guide.cycle === timeline.infoAt(tick).cycle && tick >= 0;
                 if (active) {
-                    paint.strokeStyle = '#d8e5cb';
+                    paint.strokeStyle = '#d8e5ff';
                     paint.lineWidth = 1;
                     paint.beginPath();
                     paint.roundRect(gx - 15, 3, 30, 21, 5);
                     paint.stroke();
                 }
-                paint.fillStyle = active ? '#f1f5e8' : guide.strong ? '#c9d7c0' : '#92a68b';
+                paint.fillStyle = active ? '#f3f6ff' : guide.strong ? '#ced9f0' : '#a3b4d3';
                 paint.font = `${guide.strong?'600 ':''}${timeline.style==='triplet'?10:11}px system-ui`;
                 paint.fillText(guide.label, gx, 14);
                 if (!guide.strong) {
-                    paint.strokeStyle = '#52684b';
+                    paint.strokeStyle = '#52637e';
                     paint.setLineDash([2, 3]);
                     paint.beginPath();
                     paint.moveTo(gx, 25);
@@ -548,7 +548,7 @@
         }
         for (let s = 0; s < 6; s++) {
             const y = top + dy * s;
-            paint.strokeStyle = s >= 3 ? '#84917c' : '#61725c';
+            paint.strokeStyle = s >= 3 ? '#8495b3' : '#63748d';
             paint.lineWidth = 1 + s * .16;
             paint.beginPath();
             paint.moveTo(38, y);
@@ -556,7 +556,7 @@
             paint.stroke();
         }
         const lineTop = counts ? 28 : 8;
-        paint.fillStyle = '#e3ecd3';
+        paint.fillStyle = '#ffd184';
         paint.fillRect(x0 - 1.5, lineTop, 3, h - lineTop - 10);
         paint.beginPath();
         paint.moveTo(x0 - 6, lineTop - 5);
@@ -577,7 +577,7 @@
             const attacks = e.notes.filter(n => !n.tie);
             // A single connector makes stacked notes read as one pinch.
             if (attacks.length > 1 && nx > 30) {
-                paint.strokeStyle = active ? '#dce8cf' : '#6d8265';
+                paint.strokeStyle = active ? '#dce8ff' : '#7689ad';
                 paint.lineWidth = 2;
                 const rows = attacks.map(n => n.string - 1);
                 paint.beginPath();
@@ -587,7 +587,7 @@
             }
             for (const rest of e.rests || []) {
                 const row = rest.voice === 'bass' ? 4.4 : rest.voice === 'treble' ? .8 : 2.5;
-                paint.fillStyle = '#91a28b';
+                paint.fillStyle = '#afbdd1';
                 paint.font = '10px system-ui';
                 paint.fillText('rest', nx, top + dy * row);
             }
@@ -597,7 +597,7 @@
                 const noteHeight = Math.max(18, Math.min(27, dy * .80)),
                     boxWidth = n.fret >= 10 ? 32 : 26;
                 if (!n.tie && end > e.tick + M.PPQ * .99) {
-                    paint.strokeStyle = '#a1b494';
+                    paint.strokeStyle = '#a6b7da';
                     paint.lineWidth = 1.5;
                     paint.beginPath();
                     paint.moveTo(Math.max(42, nx + boxWidth / 2 + 3), y);
@@ -606,7 +606,7 @@
                 }
                 if (nx < 28) continue;
                 if (n.tie) {
-                    paint.strokeStyle = '#a1b494';
+                    paint.strokeStyle = '#a6b7da';
                     paint.lineWidth = 1;
                     paint.beginPath();
                     paint.arc(nx - 8, y + 2, 10, Math.PI, 2 * Math.PI);
@@ -614,49 +614,49 @@
                     continue;
                 }
                 const bass = n.voice === 'bass';
-                const fill = result ? result.kind === 'missed' ? '#6d7469' : result.kind === 'uncertain' ? '#9c957b' : '#c7dbb5' : active ? '#e3ecd3' : bass ? '#344b36' : '#203426';
-                paint.fillStyle = '#101713';
+                const fill = result ? result.kind === 'missed' ? '#b0b5c4' : result.kind === 'uncertain' ? '#f4bf72' : '#8fd6c0' : active ? '#ffd184' : bass ? '#384978' : '#2b3857';
+                paint.fillStyle = '#192541';
                 paint.fillRect(nx - boxWidth / 2 - 3, y - noteHeight / 2 - 2, boxWidth + 6, noteHeight + 4);
                 paint.fillStyle = fill;
                 paint.beginPath();
                 paint.roundRect(nx - boxWidth / 2, y - noteHeight / 2, boxWidth, noteHeight, bass ? noteHeight / 2 : 4);
                 paint.fill();
-                paint.strokeStyle = active ? '#edf2df' : bass ? '#b3c5a6' : '#78916d';
+                paint.strokeStyle = active ? '#f4f6ff' : bass ? '#b8ccf2' : '#899dcc';
                 paint.lineWidth = active ? 2 : 1;
                 paint.stroke();
-                paint.fillStyle = result || active ? '#17231b' : '#f2f2e9';
+                paint.fillStyle = result || active ? '#17213a' : '#f3f5ff';
                 paint.font = `600 ${Math.max(13,Math.min(18,dy*.55))}px system-ui`;
                 paint.fillText(String(n.fret), nx, y + .5);
                 if ($('gameFingers').checked && dy >= 25) {
-                    paint.fillStyle = '#aebfa5';
+                    paint.fillStyle = '#b7cae7';
                     paint.font = '9px system-ui';
                     paint.fillText(n.finger || '', nx, y - noteHeight / 2 - 7);
                 } else if ($('gameFingers').checked && dy >= 18) {
-                    paint.fillStyle = '#a8bca1';
+                    paint.fillStyle = '#b3c1dc';
                     paint.font = '8px system-ui';
                     paint.fillText(n.finger || '', nx + 20, y - 6);
                 }
                 if (e.accent) {
-                    paint.fillStyle = '#d4dca9';
+                    paint.fillStyle = '#ffc766';
                     paint.font = '11px system-ui';
                     paint.fillText('›', nx + boxWidth / 2 + 7, y);
                 }
                 if (result) {
-                    paint.fillStyle = '#c7dbb5';
+                    paint.fillStyle = '#8fd6c0';
                     paint.font = '9px system-ui';
                     paint.fillText(result.kind === 'missed' ? '×' : result.kind === 'uncertain' ? '?' : '✓', nx, y + noteHeight / 2 + 6);
                 }
             }
         }
         paint.restore();
-        paint.fillStyle = '#101713';
+        paint.fillStyle = '#192541';
         paint.fillRect(0, 0, 38, h);
         paint.textAlign = 'left';
         ['e', 'B', 'G', 'D', 'A', 'E'].forEach((label, i) => {
-            paint.fillStyle = i >= 3 ? '#e0e7d7' : '#becdb6';
+            paint.fillStyle = i >= 3 ? '#e0e9fa' : '#c6d3ed';
             paint.font = '600 13px system-ui';
             paint.fillText(label, 9, top + dy * i);
-            paint.fillStyle = '#82957b';
+            paint.fillStyle = '#a0afc7';
             paint.font = '9px system-ui';
             paint.fillText(String(i + 1), 24, top + dy * i);
         });

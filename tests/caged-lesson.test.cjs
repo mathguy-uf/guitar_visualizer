@@ -17,6 +17,10 @@ const examples = {
 
 function lesson() {
     const elements = new Map();
+    elements.set('cagedBassFret', {
+        value: 7,
+        addEventListener(type, handler) { this[type] = handler; }
+    });
     const buttons = [];
     for (const [key, values] of Object.entries({ shape: Object.keys(examples), layer: ['chord','scale','together'] })) {
         const group = [];
@@ -60,15 +64,37 @@ test('each CAGED view labels the conventional box and rings exactly the held not
                     if (!held && layer === 'chord') continue;
                     const interval = degree[(pitchClasses[i] + fret - root + 12) % 12];
                     const offset = fret - grip.find(f => f !== null);
-                    labels.push(`${interval === 'r' ? 'root' : interval} at offset ${offset}${held && layer !== 'scale' ? ', in grip' : ''}`);
+                    labels.push(`${interval === 'r' ? 'root' : interval} at fret ${7 + offset}${held && layer !== 'scale' ? ', in grip' : ''}`);
                 }
                 return ['low E','A','D','G','B','high e'][i] + ' string: ' + labels.join('; ');
             });
-            assert.equal(description, 'Frets relative to the bass root. ' + expected.join('. ') + '.', shape + ' ' + layer);
+            assert.equal(description, 'High e on top. ' + expected.join('. ') + '.', shape + ' ' + layer);
             const svg = elements.get('cagedDiagram').innerHTML;
             const gripSize = grip.filter(f => f !== null).length;
             assert.equal((svg.match(/class="caged-degree"/g) || []).length, layer === 'chord' ? gripSize : 12);
-            assert.equal((svg.match(/<circle r="17"/g) || []).length, layer === 'scale' ? 0 : gripSize);
+            assert.equal((svg.match(/class="paper-grip"/g) || []).length, layer === 'scale' ? 0 : gripSize);
+        }
+    }
+});
+
+test('the paper diagram keeps the six strings in TAB order and the box on the neck', () => {
+    const { elements, buttons } = lesson();
+    const slider = elements.get('cagedBassFret');
+    for (const button of buttons.filter(b => b.dataset.shape)) {
+        button.click();
+        for (const anchor of [slider.min, slider.max]) {
+            slider.value = anchor;
+            slider.input();
+            const svg = elements.get('cagedDiagram').innerHTML;
+            const yFor = string => Number(svg.match(new RegExp('class="paper-label" x="10" y="(\\d+)">' + string + '</text>'))[1]);
+            assert.ok(yFor('e') < yFor('B') && yFor('D') < yFor('E'));
+            assert.equal((svg.match(/class="paper-string"/g) || []).length, 9);
+            const frets = [...svg.matchAll(/at fret (\d+)/g)].map(match => Number(match[1]));
+            assert.ok(frets.every(f => f >= 1 && f <= 21));
+            assert.ok(frets.includes(Number(anchor)));
+            const overview = elements.get('cagedOverview').innerHTML;
+            assert.equal((overview.match(/class="paper-fret"/g) || []).length, 22);
+            assert.equal((overview.match(/class="paper-inlay"/g) || []).length, 10);
         }
     }
 });

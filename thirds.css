@@ -2,7 +2,7 @@
 .learn-topics { display:flex; gap:8px; margin:0 0 20px; flex-wrap:wrap; }
 .learn-topics button { background:var(--panel); border:1px solid var(--border); color:var(--muted); border-radius:12px; min-height:48px; padding:10px 18px; font-size:.95rem; }
 .learn-topics button[aria-pressed=true] { color:var(--text); border-color:var(--accent); box-shadow:inset 0 -3px var(--accent); }
-.thirds-lesson { --major:#98dbab; --minor:#cfb1f2; --dominant:#f5b672; --diminished:#c1c6c4; }
+.thirds-lesson { --major:#256449; --minor:#6d4399; --dominant:#924713; --diminished:#455169; }
 .thirds-lesson .quality-major { color:var(--major); }
 .thirds-lesson .quality-minor { color:var(--minor); }
 .thirds-lesson .quality-dominant { color:var(--dominant); }
@@ -27,10 +27,10 @@
 .thirds-neck text { fill:var(--text); font:600 14px system-ui,sans-serif; pointer-events:none; }
 .thirds-neck .thirds-small { font-size:10px; font-weight:400; fill:var(--muted); }
 .thirds-neck .thirds-string-name { font-size:15px; }
-.thirds-headstock { fill:#2b3930; stroke:#5d7060; }
-.thirds-wood { fill:#29352c; }
+.thirds-headstock { fill:#f1e3cf; stroke:#5d7060; }
+.thirds-wood { fill:#f4e9d5; }
 .thirds-fret { stroke:#788a79; stroke-width:2; }
-.thirds-string { stroke:#a4afa4; }.thirds-nut { stroke:#eee7d2; stroke-width:6; }
+.thirds-string { stroke:#78706a; }.thirds-nut { stroke:#504943; stroke-width:6; }
 .thirds-inlay { fill:#82927f; opacity:.55; }
 .thirds-open { fill:var(--panel); stroke:var(--border); }
 .thirds-open.is-open { fill:#f4c767; stroke:#f4c767; }
@@ -56,12 +56,12 @@
 .thirds-tab { overflow-x:auto; margin:12px -8px; }
 .thirds-tab svg { display:block; width:100%; min-width:400px; }
 .thirds-tab text { fill:var(--text); font:14px system-ui,sans-serif; }
-.thirds-tab-line { stroke:#83947b; }.thirds-tab-number-bg { fill:var(--panel-2); }.thirds-tab .thirds-tab-number { fill:#f4c767; font-weight:700; }.thirds-tab .thirds-tab-count { fill:var(--muted); }.thirds-tab .thirds-tab-finger { fill:var(--accent); }
+.thirds-tab-line { stroke:#83947b; }.thirds-tab-number-bg { fill:var(--panel-2); }.thirds-tab .thirds-tab-number { fill:#885300; font-weight:700; }.thirds-tab .thirds-tab-count { fill:var(--muted); }.thirds-tab .thirds-tab-finger { fill:var(--accent); }
 .thirds-fingers { font-size:.8rem!important; }
 .thirds-chord-buttons { display:flex; gap:8px; margin:14px 0; flex-wrap:wrap; }
 .thirds-chord-buttons button { background:var(--panel-2); border:1px solid currentColor; border-radius:10px; padding:8px 12px; font-weight:650; min-width:52px; min-height:52px; font-size:1rem; }
 .thirds-chord-buttons button span { display:block; font-size:.65rem; font-weight:400; }
-.thirds-chord-buttons button[aria-pressed=true] { outline:2px solid currentColor; outline-offset:2px; background:#37483c; }
+.thirds-chord-buttons button[aria-pressed=true] { outline:2px solid currentColor; outline-offset:2px; background:#e9edfa; }
 .thirds-table-wrap { overflow-x:auto; padding:0 12px 12px; }
 .thirds-table-wrap table { width:100%; border-collapse:collapse; font-size:.8rem; min-width:300px; }
 .thirds-table-wrap caption { text-align:left; padding:8px 0; color:var(--muted); }
@@ -83,10 +83,10 @@
 .thirds-pair-target { cursor:pointer; outline:none; }
 .thirds-outline-hit { fill:transparent; stroke:transparent; stroke-width:14; pointer-events:all; }
 .thirds-pair-target:focus-visible .thirds-outline { stroke:#f4c767; stroke-width:4; }
-.thirds-outline.quality-fourth { stroke:#f5b672; }
-.thirds-neck .thirds-interval.quality-fourth { fill:#f5b672; }
+.thirds-outline.quality-fourth { stroke:#924713; }
+.thirds-neck .thirds-interval.quality-fourth { fill:#924713; }
 .thirds-suggestion circle { stroke:#f4c767; stroke-dasharray:3 3; }
-.thirds-suggestion text { fill:#f4c767; }
+.thirds-suggestion text { fill:#875600; }
 .thirds-role-chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
 .thirds-role-chips span { border:1px solid var(--border); border-radius:9px; padding:7px 10px; }
 .thirds-role-chips small { display:block; color:var(--muted); font-size:.75rem; }
@@ -101,7 +101,7 @@
 .thirds-lesson .thirds-picking .field { max-width:450px; }
 .thirds-tab { max-width:690px; }
 .thirds-pinch-line { stroke:#f4c767; stroke-width:3; }
-.thirds-tab [data-tab-slot].is-playing text { fill:#f4c767; font-weight:bold; }
+.thirds-tab [data-tab-slot].is-playing text { fill:#885300; font-weight:bold; }
 .thirds-neck-card { position:sticky; top:12px; }
 .thirds-neck { max-height:70vh; max-height:70svh; overflow-y:auto; overscroll-behavior-y:contain; border-radius:8px; }
 .thirds-neck-top { position:sticky; top:0; z-index:2; background:var(--panel); }
@@ -109,7 +109,7 @@
 .thirds-find-hint { border-left:3px solid var(--accent); padding:4px 10px; margin:8px; }
 .thirds-neck-card,.thirds-detail,.thirds-practice { scroll-margin-block:16px; }
 .thirds-lesson .primary-button { min-height:48px; margin-bottom:8px; }
-.thirds-lesson .quality-suspended { color:#f5b672; }
+.thirds-lesson .quality-suspended { color:#924713; }
 .thirds-lesson button { touch-action:manipulation; }
 .just-built .thirds-extra circle,.just-built .thirds-open.is-open { animation:thirds-arrive .5s ease-out; }
 @keyframes thirds-arrive { from { stroke-width:7; stroke:#fff; } to { stroke-width:2; } }

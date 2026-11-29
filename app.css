@@ -1,21 +1,21 @@
 :root {
-    --bg: #171e1b;
-    --panel: #1e2823;
-    --panel-2: #26332c;
-    --border: #3a4a40;
-    --text: #f4f2e9;
-    --muted: #b5bfb5;
-    --accent: #c7dbb5;
-    --root: #f4c767;
-    --scale: #8cbfca;
-    --triad: #c5abdf;
-    --triad-strong: #e2ccf5;
-    --fret: #677b6a;
-    color-scheme: dark
+    --bg: #f8f5ee;
+    --panel: #fff;
+    --panel-2: #f2f3f8;
+    --border: #cdd1da;
+    --text: #202940;
+    --muted: #505d70;
+    --accent: #304db8;
+    --root: #ffc766;
+    --scale: #a9c9ff;
+    --triad: #be94e6;
+    --triad-strong: #703d9b;
+    --fret: #626979;
+    color-scheme: light
 }
 
 body {
-    background: var(--bg);
+    background: linear-gradient(145deg, #f8f1e5, var(--bg) 28rem, #f4f6fc);
     line-height: 1.5
 }
 
@@ -43,7 +43,7 @@ a:focus-visible,
 summary:focus-visible,
 select:focus-visible,
 input:focus-visible {
-    outline: 3px solid #f4c767;
+    outline: 3px solid var(--accent);
     outline-offset: 3px
 }
 
@@ -64,7 +64,8 @@ p {
 }
 
 h1 {
-    font-size: clamp(1.7rem, 4vw, 2.4rem);
+    font-family: Georgia, serif;
+    font-size: clamp(2rem, 5vw, 3rem);
     font-weight: 600;
     letter-spacing: -.045em;
     margin-bottom: 8px
@@ -112,7 +113,9 @@ h3 {
     width: 43px;
     height: 43px;
     font-size: 2rem;
-    color: var(--accent)
+    color: white;
+    background: var(--accent);
+    border-color: var(--accent)
 }
 
 .brand small {
@@ -143,7 +146,7 @@ h3 {
     display: flex;
     gap: 6px;
     padding: 6px;
-    background: #101713;
+    background: var(--panel);
     border: 1px solid var(--border);
     border-radius: 16px;
     margin-bottom: 32px
@@ -169,7 +172,7 @@ h3 {
 }
 
 .primary-nav button[aria-current=page] {
-    color: #17231b;
+    color: white;
     background: var(--accent)
 }
 
@@ -235,7 +238,7 @@ h3 {
 
 .primary-button {
     background: var(--accent);
-    color: #17231b;
+    color: white;
     border: 1px solid var(--accent);
     border-radius: 12px;
     min-height: 48px;
@@ -298,7 +301,7 @@ input[type=text] {
     min-height: 46px;
     border: 1px solid var(--border);
     border-radius: 10px;
-    background: #17201a;
+    background: var(--panel);
     color: var(--text);
     padding: 8px 12px;
     font-size: .9rem;
@@ -415,7 +418,7 @@ input[type=text] {
 }
 
 .layer-card {
-    background: #19231d;
+    background: var(--panel-2);
     padding: 16px
 }
 
@@ -451,7 +454,7 @@ input[type=text] {
 }
 
 .progression-chip.active {
-    background: #334a37;
+    background: #e2e9ff;
     color: var(--text);
     border-color: var(--accent)
 }
@@ -460,7 +463,7 @@ input[type=text] {
     display: flex;
     align-items: center;
     gap: 20px;
-    border: 1px solid #61745e;
+    border: 1px solid var(--border);
     border-radius: 18px;
     padding: 24px;
     background: var(--panel);
@@ -655,13 +658,13 @@ input[type=text] {
 .metronome-count button {
     min-width: 46px;
     min-height: 48px;
-    background: #17201a
+    background: var(--panel)
 }
 
 .metronome-count button[aria-pressed=true] {
-    background: #3d4930;
+    background: var(--accent);
     border-color: var(--accent);
-    color: #ecf2dd
+    color: white
 }
 
 .metronome-count button.current {
@@ -748,9 +751,9 @@ small {
 }
 
 .game-arena {
-    border: 1px solid #546351;
+    border: 1px solid var(--border);
     border-radius: 16px;
-    background: #101713;
+    background: var(--panel);
     overflow: hidden;
     margin-top: 12px
 }
@@ -791,7 +794,7 @@ small {
     gap: 8px;
     min-height: 48px;
     padding: 4px 12px 4px 18px;
-    background: #1b271f;
+    background: var(--panel-2);
     font-size: .85rem
 }
 
@@ -970,7 +973,7 @@ small {
 }
 
 .count-guide .accent {
-    color: #17231b;
+    color: white;
     background: var(--accent)
 }
 
@@ -1043,7 +1046,7 @@ progress {
         left: 12px;
         right: 12px;
         margin: 0;
-        box-shadow: 0 6px 35px #0008;
+        box-shadow: 0 5px 22px #2d365425;
         border-radius: 18px;
         gap: 4px;
         padding: 5px
@@ -1638,3 +1641,18 @@ progress {
     input, select, textarea { font-size:16px; }
     .practice-shortcuts>button { flex:1; }
 }
+
+
+/* Ink and paper surfaces for the explorer and instrument panels. */
+.tip-card { background: var(--panel); }
+.fret-number-row, .string-number { color: #f4f6fc; }
+.note-chip.root-chip { color: #754600; }
+.triad-chip { color: #633184; }
+.blue-note-chip { color: #12566b; }
+.solo-prompt, .progression-mode-label { color: #285b64; }
+.progression-error { color: #a63237; }
+.metronome-count button { color: var(--muted); }
+.metronome-start { background: var(--accent); color: white; }
+.metronome-controls input[type="number"] { background: var(--panel); }
+.tab-stage { background: #192541; }
+.help-topic svg, .tour-step ~ svg { background: #192541; border-radius: 10px; }

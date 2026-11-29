@@ -58,49 +58,86 @@
         return notes;
     }
 
-    function diagram(notes, grip) {
-        const first = Math.min(...notes.map(n => n.offset));
-        const last = Math.max(...notes.map(n => n.offset));
-        const x = i => 55 + 48 * i;
-        const top = 49, row = 42, bottom = top + row * (last - first + 1);
-        const drawing = [];
-        const description = [];
-        for (let fret = first; fret <= last + 1; fret++) {
-            const y = top + (fret - first) * row;
-            drawing.push(`<path class="caged-wire" d="M42 ${y}H309"/>`);
-            if (fret <= last) drawing.push(`<text x="18" y="${y + row / 2}">${fret > 0 ? '+' : ''}${fret}</text>`);
+    const bassFret = document.getElementById('cagedBassFret');
+    const positionDots = new Set([3, 5, 7, 9, 12, 15, 17, 19, 21]);
+    // The printable paper narrows each successive fret to 96.3% of the previous one.
+    function drawNeck(first, last, left, right, top, gap, overview = false) {
+        const span = last - first + 1;
+        const boundary = fret => left + (right - left) *
+            (1 - .963 ** (fret - first + 1)) / (1 - .963 ** span);
+        const middle = fret => (boundary(fret - 1) + boundary(fret)) / 2;
+        const bottom = top + gap * 5;
+        const lines = [];
+        for (let fret = first - 1; fret <= last; fret++) {
+            const x = boundary(fret);
+            lines.push(`<path class="paper-fret" stroke-width="${fret === 0 ? 4 : 1}" d="M${x} ${top}V${bottom}"/>`);
+            if (fret < first) continue;
+            if (positionDots.has(fret)) {
+                for (const row of (fret === 12 ? [1.5, 3.5] : [2.5])) {
+                    lines.push(`<circle class="paper-inlay" cx="${middle(fret)}" cy="${top + row * gap}" r="${gap * .14}"/>`);
+                }
+            }
+            if (!overview || positionDots.has(fret)) {
+                lines.push(`<text class="paper-number" x="${middle(fret)}" y="${bottom + (overview ? 14 : 24)}">${fret}</text>`);
+            }
         }
+        for (let row = 0; row < 6; row++) {
+            const y = top + row * gap;
+            const separation = gap * (.045 + .02 * (row - 3));
+            const strokes = row < 3 ? [y] : [y - separation, y + separation];
+            for (const line of strokes) lines.push(`<path class="paper-string" d="M${left} ${line}H${right}"/>`);
+        }
+        return { lines: lines.join(''), middle, boundary };
+    }
+
+    function diagram(notes, grip, anchor, first, last) {
+        const top = 18, gap = 32;
+        const neck = drawNeck(first, last, 38, 391, top, gap);
+        const drawing = [neck.lines];
+        const description = [];
         for (const [i, string] of strings.entries()) {
+            const y = top + (5 - i) * gap;
             const muted = grip[i] === null && layer !== 'scale';
-            drawing.push(`<text x="${x(i)}" y="16">${string.label}</text>
-                <path class="caged-wire" stroke-width="${3 - i * .4}" d="M${x(i)} ${top}V${bottom}"/>`);
-            if (muted) drawing.push(`<text x="${x(i)}" y="36">×</text>`);
-            const positions = notes.filter(n => n.column === i && (layer !== 'chord' || n.held));
-            const stringName = ['low E', 'A', 'D', 'G', 'B', 'high e'][i];
-            const labels = positions.map(n => {
-                const y = top + (n.offset - first + .5) * row;
+            drawing.push(`<text class="paper-label" x="10" y="${y}">${string.label}</text>`);
+            if (muted) drawing.push(`<text class="paper-mute" x="26" y="${y}">×</text>`);
+            const labels = notes.filter(n => n.column === i && (layer !== 'chord' || n.held)).map(n => {
+                const fret = anchor + n.offset;
                 const ring = layer !== 'scale' && n.held;
-                drawing.push(`<g transform="translate(${x(i)} ${y})">
-                    ${ring ? '<circle r="17" stroke="var(--text)" stroke-width="2" fill="var(--panel)"/>' : ''}
-                    <circle r="13" fill="${n.degree === 'r' ? 'var(--root)' : 'var(--scale)'}"/>
+                drawing.push(`<g transform="translate(${neck.middle(fret)} ${y})">
+                    ${ring ? '<circle class="paper-grip" r="15"/>' : ''}
+                    <circle class="${n.degree === 'r' ? 'paper-root' : 'paper-note'}" r="11.8"/>
                     <text class="caged-degree">${n.degree}</text></g>`);
-                return `${n.degree === 'r' ? 'root' : n.degree} at offset ${n.offset}${ring ? ', in grip' : ''}`;
+                return `${n.degree === 'r' ? 'root' : n.degree} at fret ${fret}${ring ? ', in grip' : ''}`;
             });
             if (muted) labels.unshift('mute for chord');
-            description.push(stringName + ' string: ' + labels.join('; '));
+            description.push(['low E','A','D','G','B','high e'][i] + ' string: ' + labels.join('; '));
         }
-        return `<svg viewBox="0 0 325 ${bottom + 12}" role="img" aria-labelledby="cagedSvgTitle cagedSvgDesc">
+        return `<svg viewBox="0 0 400 215" role="img" aria-labelledby="cagedSvgTitle" aria-describedby="cagedSvgDesc">
             <title id="cagedSvgTitle">${shape} shape, ${layer} view</title>
-            <desc id="cagedSvgDesc">Frets relative to the bass root. ${description.join('. ')}.</desc>
+            <desc id="cagedSvgDesc">High e on top. ${description.join('. ')}.</desc>
             ${drawing.join('')}</svg>`;
     }
 
     function render() {
         const { grip, tip, fill } = shapes[shape];
+        const notes = position(grip);
+        const offsets = notes.map(n => n.offset);
+        const low = Math.min(...offsets), high = Math.max(...offsets);
+        const anchor = Math.max(1 - low, Math.min(21 - high, Number(bassFret.value)));
+        bassFret.min = 1 - low;
+        bassFret.max = 21 - high;
+        bassFret.value = anchor;
+        document.getElementById('cagedFretValue').textContent = anchor;
+        const first = anchor + low, last = anchor + high;
         const labels = { chord: 'Chord grip', scale: 'Major pentatonic', together: 'Chord + pentatonic' };
         document.getElementById('cagedCaption').textContent = shape + ' shape · ' + labels[layer];
-        document.getElementById('cagedDiagram').innerHTML = diagram(position(grip), grip);
-        const legend = ['r = root', '0 = bass-root fret'];
+        document.getElementById('cagedDiagram').innerHTML = diagram(notes, grip, anchor, first, last);
+        const overview = drawNeck(1, 21, 4, 541, 4, 12.1, true);
+        const x = overview.boundary(first - 1);
+        document.getElementById('cagedOverview').innerHTML = `<svg viewBox="0 0 545 85">
+            <rect class="paper-window" x="${x}" y="2" width="${overview.boundary(last) - x}" height="65"/>
+            ${overview.lines}</svg>`;
+        const legend = ['r = root'];
         if (layer !== 'scale') {
             legend.push('ring = chord grip');
             if (grip.includes(null)) legend.push('× = mute for chord');
@@ -109,6 +146,7 @@
         document.getElementById('cagedGrip').textContent = tip;
         document.getElementById('cagedFill').textContent = fill;
     }
+    bassFret.addEventListener('input', render);
     for (const button of lesson.querySelectorAll('[data-shape], [data-layer]')) {
         button.addEventListener('click', () => {
             if (button.dataset.shape) shape = button.dataset.shape;

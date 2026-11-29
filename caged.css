@@ -1,21 +1,37 @@
-#cagedLesson header p, .caged-guide p { max-width: 62ch; }
-.caged-controls, .caged-controls [role="group"] { display: flex; flex-wrap: wrap; gap: .35rem; }
-.caged-controls { gap: .7rem 1.5rem; margin: 1rem 0; }
-.caged-controls span { flex-basis: 100%; font-weight: 600; color: var(--muted); }
+#cagedLesson header p { max-width: 62ch; color: var(--muted); margin: .35rem 0 1rem; }
+#cagedTitle { font: 600 clamp(1.7rem, 4vw, 2.35rem)/1.1 Georgia, serif; letter-spacing: -.035em; }
+.caged-controls, .caged-controls [role="group"] { display: flex; flex-wrap: wrap; gap: .3rem; }
+.caged-controls { gap: .55rem 1.8rem; margin: .85rem 0 1rem; }
+.caged-controls span { flex-basis: 100%; font-size: .8rem; font-weight: 700; color: var(--muted); }
 .caged-controls button {
-    min-width: 44px; padding: .45rem .8rem; border: 1px solid var(--border);
-    border-radius: .6rem; background: var(--panel); color: var(--text);
+    min-width: 44px; padding: .4rem .75rem; border: 1px solid var(--border);
+    border-radius: 9px; background: var(--panel); color: var(--text); font-weight: 600;
 }
-.caged-controls button[aria-pressed="true"] { background: var(--accent); color: var(--bg); font-weight: 700; }
-.caged-layout { display: grid; grid-template-columns: minmax(240px, 390px) minmax(0, 1fr); gap: 1.5rem; }
-.caged-board { margin: 0; padding: 1rem; background: var(--panel); border: 1px solid var(--border); border-radius: 1rem; }
-.caged-board figcaption { font-size: 1.2rem; font-weight: 700; }
-.caged-board p { margin: .5rem 0 0; font-size: .9rem; color: var(--muted); }
+.caged-controls button[aria-pressed="true"] { background: var(--accent); color: white; border-color: var(--accent); }
+.caged-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(230px, 1fr); gap: clamp(1rem, 3vw, 2.6rem); align-items: start; }
+.caged-board { min-width: 0; margin: 0; padding: clamp(.8rem, 2.5vw, 1.65rem); background: white; border: 1px solid var(--border); border-top: 4px solid var(--accent); border-radius: 14px; box-shadow: 0 6px 25px #252f4510; }
+.caged-board figcaption { font: 600 clamp(1.15rem, 2.4vw, 1.55rem)/1.25 Georgia, serif; letter-spacing: -.025em; margin-bottom: .8rem; }
+.caged-board p { margin: .25rem 0 .75rem; font-size: .82rem; color: var(--muted); }
 .caged-board svg { display: block; width: 100%; height: auto; }
-.caged-board text { fill: var(--text); font: 16px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
-.caged-board .caged-degree { fill: var(--bg); font-weight: 750; }
-.caged-board .caged-wire { stroke: var(--fret); }
-.caged-guide h3 { margin: 0 0 .3rem; }
-.caged-guide p { margin: 0 0 1rem; }
-.caged-guide summary { cursor: pointer; padding: .55rem 0; color: var(--accent); }
-@media (max-width: 650px) { .caged-layout { grid-template-columns: 1fr; gap: 1rem; } }
+.caged-board text { fill: #252a38; font: 600 15px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+.caged-board .paper-number { fill: #505769; font-weight: 500; font-size: 13px; }
+.caged-board .paper-label { font-family: Georgia, serif; }
+.paper-fret, .paper-string { stroke: #343842; }
+.paper-string { stroke-width: .9; }
+.paper-inlay { stroke: #757983; stroke-width: .8; fill: white; }
+.paper-grip { fill: white; stroke: #252a38; stroke-width: 2; }
+.paper-note { fill: #e1e9fd; stroke: #607bb6; }
+.paper-root { fill: #ffe0a0; stroke: #9d6210; }
+.caged-board .caged-degree { font-weight: 750; }
+.paper-window { fill: #dce7ff; stroke: var(--accent); }
+.caged-position { border-top: 1px solid var(--border); padding-top: .65rem; display: grid; grid-template-columns: auto minmax(60px, 1fr); align-items: center; gap: 0 .85rem; }
+.caged-position label { font-weight: 600; font-size: .83rem; }
+.caged-position output { display: inline-block; min-width: 1.5em; text-align: center; color: var(--accent); }
+.caged-position input { min-width: 0; width: 100%; margin: 0; accent-color: var(--accent); }
+#cagedOverview { grid-column: 1 / -1; }
+#cagedOverview .paper-number { font-size: 10px; }
+.caged-guide { border-top: 2px solid var(--text); padding-top: .75rem; }
+.caged-guide h3 { margin: 0 0 .35rem; font: 600 1.25rem/1.25 Georgia, serif; }
+.caged-guide p { margin: 0 0 1.2rem; max-width: 54ch; }
+.caged-guide summary { cursor: pointer; padding: .65rem 0; color: var(--accent); border-top: 1px solid var(--border); }
+@media (max-width: 690px) { .caged-layout { grid-template-columns: 1fr; gap: 1.1rem; } }
