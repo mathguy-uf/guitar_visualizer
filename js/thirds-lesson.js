@@ -211,5 +211,4 @@
     document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});window.addEventListener('pagehide',stop);
     if(!visible().includes(state.index))state=M.lessonState(visible()[0]);
     render();
-    document.querySelectorAll('[data-learn-view]').forEach(button=>button.disabled=false);
 })();

@@ -4,6 +4,15 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const M=require('../js/thirds.js');
 
+test('the Double-Stops & Triads entry is available in the initial Learn markup', () => {
+    const html = fs.readFileSync(require.resolve('../index.html'), 'utf8');
+    const entry = html.match(/<button\b[^>]*\bdata-learn-view="thirds"[^>]*>/)?.[0];
+    assert.ok(entry, 'expected the lesson topic button');
+    assert.doesNotMatch(entry, /\sdisabled\b/);
+    assert.match(entry, /aria-controls="thirdsLesson"/);
+    assert.match(entry, /aria-pressed="false"/);
+});
+
 // A small DOM boundary lets the real controller render and handle events without
 // a browser dependency. Layout and pointer hit-testing are checked in-browser.
 function lesson({pending=false}={}) {
