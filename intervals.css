@@ -1,0 +1,13 @@
+#intervalLesson {max-width:760px;margin:1.5rem auto;}
+#intervalLesson h2 {font:600 clamp(1.6rem,4vw,2.2rem) Georgia,serif;margin:.5rem 0;}
+.interval-card {padding:clamp(12px,3vw,24px);border:1px solid var(--border);border-radius:16px;background:var(--panel);}
+#intervalCue {line-height:1.6;min-height:3em;}
+#intervalBoard {display:grid;grid-template-columns:44px repeat(6,minmax(36px,1fr));margin:1rem 0;align-items:center;text-align:center;}
+#intervalBoard[hidden] {display:none;}
+#intervalBoard button {min-width:0;min-height:44px;border:1px solid var(--border);border-radius:50%;background:var(--panel-2);color:var(--text);font:600 1rem system-ui;}
+#intervalBoard button:disabled {opacity:.65;}
+#intervalBoard .interval-held,#intervalBoard .interval-reveal {background:var(--accent);color:white;opacity:1;}
+.interval-string,.interval-fret {font-size:.875rem;font-weight:600;}
+.interval-actions {display:flex;flex-wrap:wrap;gap:8px;margin:1rem 0;}
+#intervalFeedback {min-height:3.5em;line-height:1.6;}
+.interval-caption {color:var(--muted);font-size:.875rem;}
