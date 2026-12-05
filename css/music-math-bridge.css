@@ -1,0 +1,10 @@
+/* Musical interval and pitch-class translation, always bilingual. */
+.bridge{border:1px solid #cbdad4;background:#f2f7f4;border-radius:12px;padding:12px 14px;margin:12px 0;min-width:0}
+.bridge h2,.bridge h3{margin:0 0 8px;color:#204d69}.bridge p{margin:0 0 8px}.bridge p:last-child{margin-bottom:0}
+.bridge summary{font-weight:750;color:#204d69;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:7px}.bridge summary::before{content:"+";font-size:1.1em}.bridge[open] summary::before{content:"−"}
+.bridge-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}.bridge-grid>div{background:#fff;border:1px solid #d6e0da;border-radius:9px;padding:10px}
+.bridge table{width:100%;border-collapse:collapse;font-size:.92rem}.bridge th,.bridge td{text-align:left;padding:7px 5px;border-bottom:1px solid #d5e1db;vertical-align:top}.bridge th{color:#204d69}.bridge code{font-size:.96em;overflow-wrap:anywhere}
+.bridge-scroll{overflow-x:auto}.bridge svg{width:100%;height:auto;display:block;min-width:310px}.bridge .small{font-size:.86rem;color:#51625a}
+.bridge .note-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:8px 0}.bridge .note-strip span{border:1px solid #c7d9d3;background:white;border-radius:6px;text-align:center;padding:5px 2px;font-size:.82rem}
+.bridge .note-strip b{display:block;color:#204d69}.bridge .note-strip span:first-child,.bridge .note-strip span:last-child{background:#204d69;color:white}.bridge .note-strip span:first-child b,.bridge .note-strip span:last-child b{color:white}
+@media(max-width:400px){.bridge-grid{grid-template-columns:1fr}.bridge{padding:10px}.bridge th,.bridge td{padding:6px 3px;font-size:.83rem}}
