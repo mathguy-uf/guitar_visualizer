@@ -15,7 +15,7 @@ function set(next){if(!modes.includes(next)||next===mode)return;mode=next;try{ro
 function sync(){const next=read();if(next!==mode){mode=next;refresh();}}
 function mount(id,callback){
  const el=root.document.getElementById(id);if(!el)return;
- change=callback;el.innerHTML='<div class="notation-label">Notation</div><div class="notation-options" role="group" aria-label="Notation"><button type="button" data-notation="music">Musician</button><button type="button" data-notation="math">Mathematician</button><button type="button" data-notation="combined">Combined</button></div><p class="notation-help">Same music, different language. C = 0; pitch classes are modulo 12.</p>';
+ change=callback;el.innerHTML='<div class="notation-inner"><div class="notation-heading"><a class="notation-brand" href="geometry-of-music.html">Geometry of Music</a><span class="notation-label">C = 0 · mod 12</span></div><div class="notation-options" role="group" aria-label="Musical and mathematical notation" aria-describedby="notationHelp"><button type="button" data-notation="music">Musician</button><button type="button" data-notation="math">Mathematician</button><button type="button" data-notation="combined">Combined</button></div><p id="notationHelp" class="notation-help">Switch notation without leaving this page or changing your selected music.</p></div>';
  controls=Array.from(el.querySelectorAll("[data-notation]"));controls.forEach(b=>b.addEventListener("click",()=>set(b.dataset.notation)));refresh();
  root.addEventListener("storage",e=>{if(e.key===storageKey||e.key===null)sync();});root.addEventListener("pageshow",sync);
 }
