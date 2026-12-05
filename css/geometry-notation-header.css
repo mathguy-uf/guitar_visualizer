@@ -1,0 +1,16 @@
+/* Persistent museum-wide notation toolbar. Kept outside main so it remains visible for the entire document. */
+html{scroll-padding-top:112px}
+.notation-bar{position:sticky;top:0;z-index:100;box-sizing:border-box;width:100%;margin:0;padding:0;border:0;border-bottom:1px solid #cbd9d8;border-radius:0;background:#fffdf8;box-shadow:0 2px 9px rgba(32,77,105,.10)}
+.notation-inner{max-width:1080px;margin:auto;padding:8px clamp(12px,3vw,28px);padding-top:max(8px,env(safe-area-inset-top));padding-left:max(clamp(12px,3vw,28px),env(safe-area-inset-left));padding-right:max(clamp(12px,3vw,28px),env(safe-area-inset-right));display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.notation-heading{display:flex;gap:12px;align-items:center;justify-content:space-between;flex:1 0 auto}
+.notation-brand{font:700 .95rem/1.2 Georgia,serif;color:#204d69;text-decoration:none;white-space:nowrap}
+.notation-brand:hover{text-decoration:underline}
+.notation-label{font:600 .75rem/1.2 system-ui,sans-serif;color:#51625a;margin:0;white-space:nowrap}
+.notation-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;flex:1 1 340px;min-width:0}
+.notation-options button{font:650 .85rem/1.1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;white-space:nowrap;min-width:0;min-height:44px;padding:6px 9px;border:1px solid #aabbb0;border-radius:8px;background:#fff;color:#24342e;cursor:pointer;touch-action:manipulation}
+.notation-options button[aria-pressed=true]{background:#204d69;color:#fff;border-color:#204d69}
+.notation-options button:focus-visible,.notation-brand:focus-visible{outline:3px solid #b45b15;outline-offset:2px}
+.notation-help{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+@media(max-width:650px){.notation-inner{gap:5px}.notation-heading{flex:1 1 100%}.notation-options{flex:1 1 100%}.notation-options button{font-size:clamp(.72rem,3.5vw,.85rem);padding-inline:3px}}
+@media(max-height:420px) and (orientation:landscape){.notation-inner{flex-wrap:nowrap;gap:10px}.notation-heading{flex:0 1 auto}.notation-label{display:none}.notation-options{flex:1 1 0}.notation-options button{min-height:44px}html{scroll-padding-top:75px}}
+@media print{.notation-bar{position:static;box-shadow:none}.notation-options{display:none}}
