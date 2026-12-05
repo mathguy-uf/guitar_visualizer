@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Harmony Torus · Guitar</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f8f5ee;color:#24342e;font:16px/1.55 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:18px}a{color:#155c60}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08}h2{font-size:1.35rem}.kicker{letter-spacing:.13em;text-transform:uppercase;font-size:.75rem;font-weight:750;color:#52665d}header{padding:12px 0 20px}.card{background:white;border:1px solid #e2dfd4;border-radius:18px;padding:clamp(12px,3vw,22px);margin-bottom:14px;min-width:0}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}.controls,.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}button,select{font:inherit;color:inherit;border:1px solid #b9c5bb;border-radius:9px;padding:8px 12px;background:#fff;min-height:44px;cursor:pointer}button:hover{background:#eef4ef}button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #b45b15;outline-offset:3px}button:disabled{opacity:.45;cursor:default}.primary{background:#175e62;color:white;border-color:#175e62}.primary:hover{background:#104b4d}.major{background:#d9eeec}.minor{background:#f8e2c5}.active{outline:2px solid #a73f12;outline-offset:1px}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.88rem}.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px}.sub{color:#51625a;font-size:.92rem}canvas{width:100%;height:auto;display:block;background:#f5f7f3;border-radius:12px;touch-action:pan-y}.rotate{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}.rotate label{display:grid;font-size:.87rem}.rotate input{width:100%;accent-color:#175e62}.path{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0}.path span{font-size:.9rem}.fretwrap{overflow:auto;margin:10px 0}#neck{display:block;min-width:560px;width:100%;height:auto}.tab{font:1.15rem/1.4 ui-monospace,monospace;background:#f4f5f1;padding:12px;border-radius:10px;white-space:pre}details{margin-top:12px}summary{cursor:pointer;font-weight:650}#allChords{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#allChords button{padding:6px 2px}#moves button{flex:1 1 105px}.step{font-size:.78rem;display:block}.status{min-height:1.5em} @media(max-width:760px){.layout{grid-template-columns:1fr}main{padding:12px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+*{box-sizing:border-box}body{margin:0;background:#f8f5ee;color:#24342e;font:16px/1.55 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:18px}a{color:#155c60}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08}h2{font-size:1.35rem}.kicker{letter-spacing:.13em;text-transform:uppercase;font-size:.75rem;font-weight:750;color:#52665d}header{padding:12px 0 20px}.card{background:white;border:1px solid #e2dfd4;border-radius:18px;padding:clamp(12px,3vw,22px);margin-bottom:14px;min-width:0}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}.controls,.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}button,select{font:inherit;color:inherit;border:1px solid #b9c5bb;border-radius:9px;padding:8px 12px;background:#fff;min-height:44px;cursor:pointer}button:hover{background:#eef4ef}button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #b45b15;outline-offset:3px}button:disabled{opacity:.45;cursor:default}.primary{background:#175e62;color:white;border-color:#175e62}.primary:hover{background:#104b4d}.major{background:#d9eeec}.minor{background:#f8e2c5}.active{outline:2px solid #a73f12;outline-offset:1px}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.88rem}.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px}.sub{color:#51625a;font-size:.92rem}canvas{width:100%;height:auto;display:block;background:#f5f7f3;border-radius:12px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}canvas.is-dragging{cursor:grabbing}.rotate{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}.rotate label{display:grid;font-size:.87rem}.rotate input{width:100%;accent-color:#175e62}.path{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0}.path span{font-size:.9rem}.fretwrap{overflow:auto;margin:10px 0}#neck{display:block;min-width:560px;width:100%;height:auto}.tab{font:1.15rem/1.4 ui-monospace,monospace;background:#f4f5f1;padding:12px;border-radius:10px;white-space:pre}details{margin-top:12px}summary{cursor:pointer;font-weight:650}#allChords{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#allChords button{padding:6px 2px}#moves button{flex:1 1 105px}.step{font-size:.78rem;display:block}.status{min-height:1.5em} @media(max-width:760px){.layout{grid-template-columns:1fr}main{padding:12px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style></head><body><main>
 <header><a href="index.html#learn">← Back to Guitar</a><p class="kicker" style="margin-top:18px">Learn · Harmony laboratory</p><h1>Harmony Torus</h1><p>Travel through chords on a three-dimensional Tonnetz. Each triangular tile is a major or minor triad. Tap a tile to add a chord to your path, or choose a suggested move that changes just one pitch class.</p></header>
 <div class="layout"><section class="card" aria-labelledby="mapTitle"><h2 id="mapTitle">Explore the surface</h2><div class="legend"><span><i class="dot" style="background:#72bcb5"></i>Major</span><span><i class="dot" style="background:#e8b46d"></i>Minor</span><span><i class="dot" style="background:#a43f19"></i>Your route</span></div>
-<canvas id="torus" width="720" height="620" aria-label="Rotatable harmony torus. All chord tiles are also available as buttons below."></canvas>
-<div class="rotate"><label>Turn around<input id="yaw" aria-label="Rotate torus horizontally" type="range" min="-180" max="180" value="-18"></label><label>Tilt<input id="tilt" aria-label="Tilt torus" type="range" min="-85" max="85" value="28"></label></div><div class="controls"><button id="resetView">Reset view</button><span class="sub">Solid routes cross shared edges; dashed routes are harmonic jumps. The route is shown through the surface for visibility.</span></div>
+<p class="sub" id="torusGesture">Drag with one finger or your mouse to rotate. Tap a chord to add it to your path. Scroll outside the torus to move down the page.</p><canvas id="torus" width="720" height="620" aria-label="Rotatable harmony torus. Drag to rotate; tap to select a chord. All chords are also available as buttons below." aria-describedby="torusGesture"></canvas>
+<div class="rotate"><label>Turn around<input id="yaw" aria-label="Rotate torus horizontally" type="range" min="-180" max="180" value="-18"></label><label>Tilt<input id="tilt" aria-label="Tilt torus" type="range" min="-180" max="180" value="28"></label></div><div class="controls"><button id="resetView">Reset view</button><span class="sub">Solid routes cross shared edges; dashed routes are harmonic jumps. The route is shown through the surface for visibility.</span></div>
 <details open><summary>Choose any chord</summary><p class="sub">Keyboard- and touch-friendly alternative to selecting a tile.</p><div id="allChords"></div></details></section>
 <section class="card" aria-labelledby="pathTitle"><h2 id="pathTitle">Compose a path</h2><label for="preset">Try a progression</label><select id="preset" style="width:100%;margin:8px 0"><option value="near">Shared-edge walk · C Am F Dm</option><option value="pop">I–V–vi–IV in C</option><option value="folk">I–IV–V–I in G</option><option value="cycle">Fifths · C G D A E B</option></select><div class="controls"><button id="load">Load example</button><button id="undo">Undo</button><button id="clear">Clear</button></div>
 <div id="path" class="path" aria-label="Chord progression"></div><p id="status" class="sub status" aria-live="polite"></p>
@@ -66,9 +66,53 @@ function stop(){generation++;playing=false;timers.forEach(clearTimeout);timers=[
 async function hear(){stop();const token=generation;try{await initAudio();if(token!==generation)return;sound(voicings(current)[voiceIndex].notes,audio.currentTime+.025,.85);}catch(e){$("status").textContent="Audio unavailable: "+e.message;}}
 async function play(){stop();const token=generation;const seq=path.slice();if(!seq.length)return;try{await initAudio();if(token!==generation)return;playing=true;const beat=60/Number($("bpm").value),period=beat*2,start=audio.currentTime+.07;seq.forEach((f,i)=>{sound(voicings(f)[0].notes,start+i*period,Math.min(period*.88,1.6));timers.push(setTimeout(()=>{if(!playing)return;current=f;voiceIndex=0;render();$("status").textContent="Playing "+(i+1)+" / "+seq.length+": "+name(f);},70+i*period*1000));});timers.push(setTimeout(()=>{playing=false;$("status").textContent="Playback finished.";},70+seq.length*period*1000));}catch(e){$("status").textContent="Audio unavailable: "+e.message;}}
 for(let r=0;r<12;r++)for(let q=0;q<2;q++){const f=chord(r,q),b=document.createElement("button");b.className=q?"minor":"major";b.textContent=name(f);b.onclick=()=>add(f);$("allChords").append(b);}
-canvas.addEventListener("click",e=>{const r=canvas.getBoundingClientRect(),f=hit([(e.clientX-r.left)*720/r.width,(e.clientY-r.top)*620/r.height]);if(f)add(f);});
+// Pointer capture keeps a drag active even when it leaves the canvas.
+let gesture=null,rotationFrame=0;
+const wrapAngle=a=>mod(a+180,360)-180;
+function scheduleRotation(){
+  if(!rotationFrame)rotationFrame=requestAnimationFrame(()=>{rotationFrame=0;draw();});
+}
+function flushRotation(){
+  if(rotationFrame){cancelAnimationFrame(rotationFrame);rotationFrame=0;draw();}
+}
+function moveGesture(e){
+  if(!gesture||e.pointerId!==gesture.id)return;
+  const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;
+  if(!gesture.dragging&&Math.hypot(dx,dy)<7)return;
+  gesture.dragging=true;
+  canvas.classList.add("is-dragging");
+  // Scale rotation to the displayed canvas, not its backing resolution.
+  const scale=180/Math.max(220,gesture.width);
+  $("yaw").value=wrapAngle(gesture.yaw-dx*scale);
+  $("tilt").value=wrapAngle(gesture.tilt+dy*scale);
+  scheduleRotation();
+}
+canvas.addEventListener("pointerdown",e=>{
+  if(gesture||!e.isPrimary||e.button!==0)return;
+  flushRotation();
+  gesture={id:e.pointerId,x:e.clientX,y:e.clientY,width:canvas.getBoundingClientRect().width,yaw:Number($("yaw").value),tilt:Number($("tilt").value),dragging:false};
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener("pointermove",moveGesture);
+function endGesture(e,select){
+  if(!gesture||e.pointerId!==gesture.id)return;
+  if(select)moveGesture(e);
+  const g=gesture;gesture=null;
+  canvas.classList.remove("is-dragging");
+  flushRotation();
+  if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId);
+  if(select&&!g.dragging){
+    const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    if(x<0||y<0||x>r.width||y>r.height)return;
+    const f=hit([x*canvas.width/r.width,y*canvas.height/r.height]);
+    if(f)add(f);
+  }
+}
+canvas.addEventListener("pointerup",e=>endGesture(e,true));
+canvas.addEventListener("pointercancel",e=>endGesture(e,false));
+canvas.addEventListener("lostpointercapture",e=>endGesture(e,false));
 for(const id of ["yaw","tilt"])$(id).addEventListener("input",draw);
-$("resetView").onclick=()=>{$("yaw").value=-18;$("tilt").value=28;draw();};
+$("resetView").onclick=()=>{flushRotation();$("yaw").value=-18;$("tilt").value=28;draw();};
 $("undo").onclick=()=>{stop();path.pop();current=path[path.length-1]||chord(0,0);voiceIndex=0;render();};$("clear").onclick=()=>{stop();path=[];voiceIndex=0;render();};
 const presets={near:[[0,0],[9,1],[5,0],[2,1]],pop:[[0,0],[7,0],[9,1],[5,0]],folk:[[7,0],[0,0],[2,0],[7,0]],cycle:[[0,0],[7,0],[2,0],[9,0],[4,0],[11,0]]};
 $("load").onclick=()=>{stop();path=presets[$("preset").value].map(v=>chord(...v));current=path[path.length-1];voiceIndex=0;render();};
